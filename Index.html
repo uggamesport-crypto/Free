@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AC0DE // GATEWAY FREE KEY</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: #0c0c0e;
+            color: #b4b4bc;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            width: 100%;
+            max-width: 360px;
+            background-color: #0c0c0e;
+            border: 1px solid #28282d;
+            padding: 20px;
+        }
+        .title {
+            font-size: 14px;
+            color: #c8c8d2;
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #1e1e22;
+            padding-bottom: 10px;
+        }
+        .section-label {
+            font-size: 11px;
+            color: #64646e;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        input {
+            width: 100%;
+            background-color: #121214;
+            border: 1px solid #232328;
+            color: #fff;
+            padding: 10px;
+            font-family: inherit;
+            font-size: 12px;
+            margin-bottom: 12px;
+            outline: none;
+        }
+        input:focus { border-color: #3c3c41; }
+        button {
+            width: 100%;
+            padding: 10px;
+            font-family: inherit;
+            font-size: 12px;
+            cursor: pointer;
+            border: 1px solid;
+            background: transparent;
+            margin-bottom: 15px;
+            transition: all 0.2s;
+        }
+        .btn-admin {
+            border-color: #3c285a;
+            color: #a082dc;
+        }
+        .btn-admin:hover { background: #191423; }
+        .btn-key {
+            border-color: #3c2d1e;
+            color: #b48c64;
+        }
+        .btn-key:hover { background: #16120e; }
+        .separator {
+            border-top: 1px dashed #232328;
+            margin: 10px 0 20px 0;
+        }
+        .status {
+            font-size: 11px;
+            text-align: center;
+            margin-top: -5px;
+            margin-bottom: 15px;
+        }
+        .success { color: #78b478; }
+        .error { color: #c86464; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="title">AC0DE // VERIFICATION GATEWAY</div>
+
+    <!-- KHU VỰC LOGIN ADMIN -->
+    <div id="admin-section">
+        <div class="section-label">[ 1. Đăng nhập Admin ]</div>
+        <input type="text" id="username" placeholder="Tài khoản Admin...">
+        <input type="password" id="password" placeholder="Mật khẩu Admin...">
+        <button class="btn-admin" onclick="loginAdmin()">[ LOGIN ADMIN ]</button>
+        <div id="admin-status" class="status"></div>
+    </div>
+
+    <div class="separator"></div>
+
+    <!-- KHU VỰC LẤY KEY -->
+    <div>
+        <div class="section-label">[ 2. Khu vực lấy Key ]</div>
+        <button class="btn-key" id="getkey-btn" onclick="generateKey()">[ GET KEY NOW ]</button>
+        <div id="key-status" class="status"></div>
+        <input type="text" id="display-key" placeholder="Key của bạn sẽ hiện tại đây..." readonly onclick="this.select()">
+    </div>
+</div>
+
+<script>
+    // Thông tin Admin & Key cứng cố định
+    const ADMIN_USER = "adminbao";
+    const ADMIN_PASS = "VIP-VIETAIM";
+    const SYSTEM_KEYS = ["VIP-VIETAIM", "BAOANHDZ"];
+    
+    let isAdminLogged = false;
+
+    // Hàm Đăng nhập Admin
+    function loginAdmin() {
+        const user = document.getElementById("username").value;
+        const pass = document.getElementById("password").value;
+        const status = document.getElementById("admin-status");
+
+        if (user === ADMIN_USER && pass === ADMIN_PASS) {
+            isAdminLogged = true;
+            status.className = "status success";
+            status.innerText = "ADMIN LOGGED SUCCESSFUL // COOLDOWN BYPASSED";
+            
+            // Ẩn các ô nhập dữ liệu cũ đi cho sạch giao diện
+            document.getElementById("username").style.display = "none";
+            document.getElementById("password").style.display = "none";
+            updateCooldownDisplay(); 
+        } else {
+            status.className = "status error";
+            status.innerText = "INVALID CREDENTIALS";
+        }
+    }
+
+    // Hàm lấy Key & tính toán thời gian cooldown 12h
+    function generateKey() {
+        const keyBtn = document.getElementById("getkey-btn");
+        const keyStatus = document.getElementById("key-status");
+        const keyDisplay = document.getElementById("display-key");
+
+        const currentTime = new Date().getTime();
+        const lastClick = localStorage.getItem("last_key_time") || 0;
+        const cooldownTime = 12 * 60 * 60 * 1000; // 12 tiếng đổi ra mili giây
+
+        // Nếu KHÔNG PHẢI admin và vẫn nằm trong thời gian cooldown
+        if (!isAdminLogged && (currentTime - lastClick < cooldownTime)) {
+            keyStatus.className = "status error";
+            keyStatus.innerText = "XIN LỖI, BẠN PHẢI CHỜ ĐỦ 12 TIẾNG!";
+            return;
+        }
+
+        // Tạo Key ngẫu nhiên chuẩn cấu trúc Free-XXXXXXXXXX
+        let randomString = "";
+        const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        for (let i = 0; i < 10; i++) {
+            randomString += characters.charAt(Math.floor(Math.random() * characters.length));
+        }
+        const generatedKey = "Free-" + randomString;
+
+        // Hiển thị Key ra màn hình
+        keyDisplay.value = generatedKey;
+        keyStatus.className = "status success";
+        keyStatus.innerText = "LẤY KEY THÀNH CÔNG! HÃY SAO CHÉP VÀO GAME.";
+
+        // Lưu mốc thời gian (Nếu là Admin thì không thèm lưu mốc chặn)
+        if (!isAdminLogged) {
+            localStorage.setItem("last_key_time", currentTime);
+            updateCooldownDisplay();
+        }
+    }
+
+    // Hàm đếm ngược cập nhật hiển thị lên nút Get Key
+    function updateCooldownDisplay() {
+        const keyBtn = document.getElementById("getkey-btn");
+        
+        setInterval(() => {
+            if (isAdminLogged) {
+                keyBtn.removeAttribute("disabled");
+                keyBtn.innerText = "[ GET KEY NOW ]";
+                return;
+            }
+
+            const currentTime = new Date().getTime();
+            const lastClick = localStorage.getItem("last_key_time") || 0;
+            const cooldownTime = 12 * 60 * 60 * 1000;
+            const timePassed = currentTime - lastClick;
+
+            if (timePassed < cooldownTime) {
+                const timeLeft = cooldownTime - timePassed;
+                const hours = Math.floor(timeLeft / (1000 * 60 * 60));
+                const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+
+                keyBtn.setAttribute("disabled", "true");
+                keyBtn.innerText = `[ CHỜ ${hours}h ${minutes}m ${seconds}s ]`;
+            } else {
+                keyBtn.removeAttribute("disabled");
+                keyBtn.innerText = "[ GET KEY NOW ]";
+            }
+        }, 1000);
+    }
+
+    // Chạy kiểm tra thời gian ngay khi load trang
+    window.onload = updateCooldownDisplay;
+</script>
+
+</body>
+</html>
